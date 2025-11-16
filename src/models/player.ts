@@ -1,3 +1,5 @@
+import { Board, Ship } from './index.js';
+
 export interface Player {
   id: string;
   name: string;
@@ -8,5 +10,6 @@ export interface Player {
 export interface PlayerConnected {
   playerId: string;
   name: string;
-  ws: WebSocket;
+  ships: Ship[];
+  board: Board;
 }
