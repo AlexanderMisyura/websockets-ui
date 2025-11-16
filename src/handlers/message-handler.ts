@@ -3,6 +3,9 @@ import {
   handleRegistration,
   handleRoomCreate,
   handleRoomJoin,
+  handleAddShips,
+  handleAttack,
+  handleRandomAttack,
 } from './index.js';
 
 interface RequestMessage {
@@ -30,12 +33,15 @@ export function handleMessage(ws: WebSocket, message: string) {
         break;
 
       case 'add_ships':
+        handleAddShips(ws, data);
         break;
 
       case 'attack':
+        handleAttack(ws, data);
         break;
 
       case 'randomAttack':
+        handleRandomAttack(ws, data);
         break;
 
       default:
