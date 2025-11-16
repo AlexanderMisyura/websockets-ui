@@ -6,6 +6,7 @@ import {
   handleAddShips,
   handleAttack,
   handleRandomAttack,
+  handleSinglePlay,
 } from './index.js';
 
 interface RequestMessage {
@@ -44,10 +45,14 @@ export function handleMessage(ws: WebSocket, message: string) {
         handleRandomAttack(ws, data);
         break;
 
+      case 'single_play':
+        handleSinglePlay(ws);
+        break;
+
       default:
         console.warn('Unknown message type:', req.type);
     }
-  } catch (e) {
-    console.error('Failed to handle message:', e);
+  } catch (error) {
+    console.error('Failed to handle message:', error);
   }
 }

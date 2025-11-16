@@ -7,3 +7,4 @@ export {
   handleAttack,
   handleRandomAttack,
 } from './game-handler.js';
+export { handleSinglePlay } from './single-play-handler.js';

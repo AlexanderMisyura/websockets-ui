@@ -1,3 +1,4 @@
+import { WebSocket } from 'ws';
 import { Board, Ship } from './index.js';
 
 export interface Player {
@@ -12,4 +13,6 @@ export interface PlayerConnected {
   name: string;
   ships: Ship[];
   board: Board;
+  ws?: WebSocket;
+  isBot?: boolean;
 }

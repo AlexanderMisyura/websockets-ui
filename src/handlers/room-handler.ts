@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { dbRooms, dbGames, dbConnectionsToClient } from '../database/index.js';
 import { Game, Room } from '../models/index.js';
 import { sendResponse, broadcastRooms } from '../utils/send-messages.js';
-import { getPlayerByWs } from '../utils/get-player-by-ws.js';
+import { getPlayerByWs } from '../utils/player.js';
 
 export function handleRoomCreate(ws: WebSocket) {
   const player = getPlayerByWs(ws);
