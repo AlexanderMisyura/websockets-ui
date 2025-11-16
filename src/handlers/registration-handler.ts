@@ -1,5 +1,9 @@
 import type { WebSocket } from 'ws';
-import { dbPlayers, dbConnections } from '../database/index.js';
+import {
+  dbPlayers,
+  dbConnections,
+  dbConnectionsToClient,
+} from '../database/index.js';
 import { randomUUID, createHash } from 'node:crypto';
 import {
   sendResponse,
@@ -54,6 +58,7 @@ export function handleRegistration(ws: WebSocket, data: RegistrationData) {
   }
 
   dbConnections.set(player.id, ws);
+  dbConnectionsToClient.set(ws, player.id);
 
   sendResponse(ws, 'reg', {
     name: player.name,
