@@ -8,3 +8,5 @@ export const dbRooms = new Map<string, Room>();
 export const dbGames = new Map<string, Game>();
 
 export const dbConnections = new Map<string, WebSocket>();
+
+export const dbConnectionsToClient = new Map<WebSocket, string>();

@@ -12,7 +12,7 @@ interface RegistrationData {
   password: string;
 }
 
-export function registrationHandler(ws: WebSocket, data: RegistrationData) {
+export function handleRegistration(ws: WebSocket, data: RegistrationData) {
   const { name, password } = data;
 
   if (!name || !password) {

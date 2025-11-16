@@ -1,5 +1,5 @@
 import { WebSocketServer } from 'ws';
-import { handleMessage } from '../handlers/message.js';
+import { handleMessage, handleDisconnect } from '../handlers/index.js';
 
 export function createWebSocketServer(port: number) {
   const wss = new WebSocketServer({ port });
@@ -12,17 +12,18 @@ export function createWebSocketServer(port: number) {
     ws.on('message', (message) => {
       try {
         handleMessage(ws, message.toString());
-      } catch (e) {
-        console.error('Failed to parse message or handle request', e);
+      } catch (error) {
+        console.error('Failed to parse message or handle request', error);
       }
     });
 
     ws.on('close', () => {
       console.log('Client disconnected');
+      handleDisconnect(ws);
     });
 
-    ws.on('error', (e) => {
-      console.error('WebSocket error:', e);
+    ws.on('error', (error) => {
+      console.error('WebSocket error:', error);
     });
   });
 }
