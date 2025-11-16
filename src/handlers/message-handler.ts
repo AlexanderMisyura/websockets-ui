@@ -1,5 +1,9 @@
 import { WebSocket } from 'ws';
-import { handleRegistration } from './registration-handler.js';
+import {
+  handleRegistration,
+  handleRoomCreate,
+  handleRoomJoin,
+} from './index.js';
 
 interface RequestMessage {
   type: string;
@@ -18,9 +22,11 @@ export function handleMessage(ws: WebSocket, message: string) {
         break;
 
       case 'create_room':
+        handleRoomCreate(ws);
         break;
 
       case 'add_user_to_room':
+        handleRoomJoin(ws, data.indexRoom);
         break;
 
       case 'add_ships':
