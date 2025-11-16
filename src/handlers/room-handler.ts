@@ -12,12 +12,11 @@ export function handleRoomCreate(ws: WebSocket) {
     return;
   }
 
-  if (dbRooms.has(player.playerId)) {
-    sendResponse(ws, 'create_game', {
-      error: true,
-      errorText: 'You are already in a room.',
-    });
+  const existingRoom = [...dbRooms.values()].find(
+    (room) => room.player.playerId === player.playerId
+  );
 
+  if (existingRoom) {
     return;
   }
 
