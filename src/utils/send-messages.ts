@@ -3,15 +3,24 @@ import { WebSocket } from 'ws';
 import { dbConnections, dbPlayers, dbRooms } from '../database/index.js';
 
 export function sendResponse(ws: WebSocket, type: string, data: object) {
-  const message = JSON.stringify({ type, data: JSON.stringify(data) });
-
   if (ws.readyState === WebSocket.OPEN) {
+    const message = createMessage(type, data);
     ws.send(message);
   }
 }
 
+function createMessage(type: string, data: object) {
+  const payload = {
+    type,
+    data: JSON.stringify(data),
+    id: 0,
+  };
+
+  return JSON.stringify(payload);
+}
+
 export function broadcastAll(type: string, data: object) {
-  const message = JSON.stringify({ type, data: JSON.stringify(data) });
+  const message = createMessage(type, data);
 
   dbConnections.forEach((ws) => {
     if (ws.readyState === WebSocket.OPEN) {
@@ -37,10 +46,7 @@ export function broadcastRooms(ws?: WebSocket) {
     };
   });
 
-  const message = JSON.stringify({
-    type: 'rooms',
-    data: JSON.stringify(roomsData),
-  });
+  const message = createMessage('update_room', roomsData);
 
   if (ws) {
     if (ws.readyState === WebSocket.OPEN) {
@@ -67,10 +73,7 @@ export function broadcastWinners(ws?: WebSocket) {
       };
     });
 
-  const message = JSON.stringify({
-    type: 'winners',
-    data: JSON.stringify(winnersData),
-  });
+  const message = createMessage('update_winners', winnersData);
 
   if (ws) {
     if (ws.readyState === WebSocket.OPEN) {
