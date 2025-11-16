@@ -1,4 +1,5 @@
 import { WebSocketServer } from 'ws';
+import { handleMessage } from '../handlers/message.js';
 
 export function createWebSocketServer(port: number) {
   const wss = new WebSocketServer({ port });
@@ -10,17 +11,7 @@ export function createWebSocketServer(port: number) {
 
     ws.on('message', (message) => {
       try {
-        const dataString = message.toString();
-
-        console.log('Received:', dataString);
-
-        ws.send(
-          JSON.stringify({
-            type: 'echo',
-            data: dataString,
-            id: 0,
-          })
-        );
+        handleMessage(ws, message.toString());
       } catch (e) {
         console.error('Failed to parse message or handle request', e);
       }
