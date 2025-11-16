@@ -1,7 +1,7 @@
 import { WebSocket } from 'ws';
 import { dbConnectionsToClient, dbPlayers } from '../database/index.js';
 import { PlayerConnected } from '../models/index.js';
-import { createEmptyBoard } from './create-board.js';
+import { createEmptyBoard } from './board.js';
 import { sendResponse } from './send-messages.js';
 
 export function getPlayerByWs(ws: WebSocket): PlayerConnected | null {
